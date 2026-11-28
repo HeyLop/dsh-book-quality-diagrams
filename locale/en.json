@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Book-Quality Diagrams",
+    "description": "Publication-grade SVG diagrams rendered to crisp 2x PNG for Markdown, with a built-in policy that replaces Mermaid blocks and enforces visual QA.",
+    "detail": "docs/DETAIL.md"
+  }
+}

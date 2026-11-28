@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="书籍级配图示例">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="640" height="300" rx="20" fill="#0F172A"/>
+  <rect x="24" y="24" width="592" height="252" rx="16" fill="url(#panel)" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="48" y="44" width="72" height="18" rx="9" fill="#1D4ED8"/>
+  <rect x="132" y="47" width="150" height="12" rx="6" fill="#0F172A" opacity="0.85"/>
+
+  <rect x="48" y="84" width="152" height="62" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <rect x="62" y="98" width="60" height="7" rx="3.5" fill="#1E40AF"/>
+  <rect x="62" y="112" width="104" height="6" rx="3" fill="#93A4BB"/>
+  <rect x="62" y="124" width="82" height="6" rx="3" fill="#93A4BB"/>
+
+  <rect x="244" y="84" width="152" height="62" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="258" y="98" width="60" height="7" rx="3.5" fill="#047857"/>
+  <rect x="258" y="112" width="104" height="6" rx="3" fill="#8FA8A0"/>
+  <rect x="258" y="124" width="82" height="6" rx="3" fill="#8FA8A0"/>
+
+  <rect x="440" y="84" width="152" height="62" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <rect x="454" y="98" width="60" height="7" rx="3.5" fill="#B45309"/>
+  <rect x="454" y="112" width="104" height="6" rx="3" fill="#B9A88C"/>
+  <rect x="454" y="124" width="82" height="6" rx="3" fill="#B9A88C"/>
+
+  <path d="M204 115 H236" fill="none" stroke="#64748B" stroke-width="2.5"/>
+  <polygon points="242,115 233,110 233,120" fill="#64748B"/>
+  <path d="M400 115 H432" fill="none" stroke="#64748B" stroke-width="2.5"/>
+  <polygon points="438,115 429,110 429,120" fill="#64748B"/>
+
+  <path d="M124 148 V172 Q124 182 134 182 H300 Q310 182 310 187 V190" fill="none" stroke="#64748B" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <polygon points="310,196 304.5,187 315.5,187" fill="#64748B"/>
+
+  <rect x="48" y="214" width="196" height="44" rx="9" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="62" y="228" width="52" height="7" rx="3.5" fill="#3730A3"/>
+  <rect x="62" y="241" width="120" height="6" rx="3" fill="#9AA0C8"/>
+
+  <rect x="268" y="196" width="324" height="62" rx="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="288" y="228" width="26" height="18" rx="3" fill="#94A3B8"/>
+  <rect x="326" y="218" width="26" height="28" rx="3" fill="#93C5FD"/>
+  <rect x="364" y="208" width="26" height="38" rx="3" fill="#3B82F6"/>
+  <rect x="402" y="200" width="26" height="46" rx="3" fill="#1D4ED8"/>
+  <rect x="446" y="236" width="120" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="446" y="222" width="74" height="6" rx="3" fill="#64748B"/>
+
+  <rect x="500" y="204" width="72" height="10" rx="5" fill="#E2E8F0"/>
+  <rect x="500" y="220" width="54" height="8" rx="4" fill="#E2E8F0"/>
+</svg>

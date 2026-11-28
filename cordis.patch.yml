@@ -1,0 +1,3 @@
+- insert:
+    - id: book-quality-diagrams
+      name: '@local/dsh-book-quality-diagrams'

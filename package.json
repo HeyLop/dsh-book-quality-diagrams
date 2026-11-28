@@ -1,0 +1,53 @@
+{
+  "name": "dsh-book-quality-diagrams",
+  "version": "1.0.0",
+  "description": "Publication-grade 2D SVG diagrams rendered to crisp 2x Retina PNGs for Markdown, plus a global DSH policy that keeps Mermaid out of finished docs.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HeyLop/dsh-book-quality-diagrams.git"
+  },
+  "homepage": "https://github.com/HeyLop/dsh-book-quality-diagrams#readme",
+  "bugs": {
+    "url": "https://github.com/HeyLop/dsh-book-quality-diagrams/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "diagram",
+    "svg",
+    "mermaid",
+    "markdown",
+    "skill"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-0"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "assets/icon-180.png",
+    "locale/*.json",
+    "docs",
+    "skill"
+  ]
+}
