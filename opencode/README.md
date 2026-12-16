@@ -10,7 +10,7 @@
 
 ## 安装
 
-需要 Node.js 20+、本地 Chrome / Edge / Chromium（或设置 `CHROME_PATH`）。
+需要 Node.js 22.12+、本地 Chrome / Edge / Chromium（或设置 `CHROME_PATH`）。
 
 ```bash
 cd opencode
