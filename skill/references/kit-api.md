@@ -30,7 +30,8 @@ const c = createCanvas(1180, 560, '第 3 章 · 检索链路', '混合检索流�
 字体与配色：
 
 - `FONT_SANS`（系统中文字体栈）、`FONT_MONO`
-- `TONES` = `{ blue, indigo, green, amber, rose, navy, slate }`，每个含 `{ fill, stroke, text, soft }` 之类的成对色。一张图建议 ≤4 个语义色。
+- `TONES` = `{ blue, indigo, green, amber, rose, navy, slate }`，每个条目含 `bg / stroke / text / sub / headerBg / accent`。一张图建议 ≤4 个语义色。
+- `group` / `card` / `diamond` / `note` 的 `tone` 参数与 `arrow` 的 `opts.tone` 同时接受色名字符串（如 `'blue'`）和 `TONES.*` 对象（如 `TONES.blue`）；`chart_kit` 的 `color` 还接受十六进制/CSS 颜色。
 
 ## buildSequenceSvg({ ... })
 

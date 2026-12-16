@@ -23,9 +23,9 @@ description: Generate publication-grade 2D vector SVG diagrams and convert them 
 4. **无碰撞**：连线不穿卡片，绕行保持 16–24px 间距；图例在绘图区上方（`y=78` 附近），不压数据；文字不压线、不互相重叠。
 5. **配色**：统一用 `TONES`（blue / indigo / green / amber / rose / navy / slate），一张图不超过 4 个语义色。
 
-## 工作流程（DSH）
+## 工作流程（OpenCode）
 
-工具映射：写文件用 `write`，跑命令用 `bash`，看图用 `read_image`（不是 Antigravity 的 `read_file`）。
+工具映射：写文件用 `write`，跑命令用 `bash`，看图用 `read`（直接读取 PNG 文件路径）。
 
 ### 1. 规划与去重
 先读目标文档，列出已有图与编号（`图 X-Y`）。同主题已存在就升级旧图，不重复新建。确定每张图的语义色、分组、阅读顺序。
@@ -37,7 +37,7 @@ description: Generate publication-grade 2D vector SVG diagrams and convert them 
 import { createCanvas, card, arrow } from '<SKILL_BASE>/scripts/svg_kit.mjs'
 ```
 
-`<SKILL_BASE>` 是加载技能时打印的 base directory，直接用它，不要硬编码路径。API 速查见 `references/kit-api.md`。
+`<SKILL_BASE>` 是技能加载后给出的 base directory，直接用它，不要硬编码路径。API 速查见 `references/kit-api.md`。
 
 把生成器脚本写到项目临时位置（如 `scripts/diagrams/01-flow.mjs`），运行 `node` 输出 SVG 到文档旁的 `assets/diagrams/`，命名 `NN-MM-kebab-name.svg`（NN=章号，MM=图序号）。
 
@@ -52,7 +52,7 @@ node "<SKILL_BASE>/scripts/svg_to_png.mjs" <docs>/assets/diagrams --scale=2
 - 报错找不到浏览器时，用 `--chrome=<path>` 或设置 `CHROME_PATH`。
 
 ### 4. 逐张视觉验收（不可跳过）
-用 `read_image` 打开每个 PNG，检查：文字有无溢出/截断、连线是否穿卡片、标签是否压线、分组是否清楚、留白是否均匀、中文是否乱码。发现问题改 SVG 后重新导出，直到全部通过。
+用 `read` 打开每个 PNG，检查：文字有无溢出/截断、连线是否穿卡片、标签是否压线、分组是否清楚、留白是否均匀、中文是否乱码。发现问题改 SVG 后重新导出，直到全部通过。
 
 ### 5. 嵌入 Markdown
 
@@ -77,7 +77,7 @@ node "<SKILL_BASE>/scripts/check_doc_links.mjs" <doc.md> [--strict]
 
 - [ ] 文档里没有任何 Mermaid / xychart-beta 代码块
 - [ ] 每张图都有 PNG + SVG 两个链接，路径可打开、非空
-- [ ] 每张图都通过 `read_image` 人工看过，无溢出错位
+- [ ] 每张图都通过 `read` 人工看过，无溢出错位
 - [ ] 画布宽高比在 1.8–2.5，不是长条
 - [ ] 编号 `图 X-Y` 连续、与正文引用一致
 - [ ] `check_doc_links.mjs` 0 error

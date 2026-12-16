@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Reusable SVG diagram kit and headless Chrome SVG-to-PNG exporter.",
   "dependencies": {
-    "puppeteer-core": "^24.0.0"
+    "puppeteer-core": "^26.2.0"
   }
 }

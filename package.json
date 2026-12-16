@@ -1,53 +1,24 @@
 {
-  "name": "dsh-book-quality-diagrams",
+  "name": "opencode-book-quality-diagrams",
   "version": "1.0.0",
-  "description": "Publication-grade 2D SVG diagrams rendered to crisp 2x Retina PNGs for Markdown, plus a global DSH policy that keeps Mermaid out of finished docs.",
+  "description": "OpenCode plugin: publication-grade 2D SVG diagrams exported to crisp 2x Retina PNGs for Markdown, with a diagram policy that rejects raw Mermaid.",
   "license": "MIT",
   "type": "module",
   "main": "index.js",
   "exports": {
-    ".": "./index.js",
-    "./cordis.patch.yml": "./cordis.patch.yml",
-    "./icon": "./icon.svg",
-    "./locale/*.json": "./locale/*.json"
-  },
-  "icon": "./icon.svg",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/HeyLop/dsh-book-quality-diagrams.git"
-  },
-  "homepage": "https://github.com/HeyLop/dsh-book-quality-diagrams#readme",
-  "bugs": {
-    "url": "https://github.com/HeyLop/dsh-book-quality-diagrams/issues"
-  },
-  "keywords": [
-    "dsh-plugin",
-    "dsh-bundle",
-    "deepseek-harness",
-    "diagram",
-    "svg",
-    "mermaid",
-    "markdown",
-    "skill"
-  ],
-  "engines": {
-    "dsh": ">=0.2.1-0"
-  },
-  "dependencies": {
-    "puppeteer-core": "^24.0.0"
-  },
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml"
-    }
+    ".": "./index.js"
   },
   "files": [
     "index.js",
-    "cordis.patch.yml",
-    "icon.svg",
-    "assets/icon-180.png",
-    "locale/*.json",
-    "docs",
     "skill"
-  ]
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.2.0"
+  }
 }

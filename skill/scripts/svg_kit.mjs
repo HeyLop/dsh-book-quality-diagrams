@@ -13,6 +13,23 @@ export const TONES = {
   navy:  { bg: '#0F172A', stroke: '#0F172A', text: '#FFFFFF', sub: '#CBD5E1', headerBg: '#1E293B', accent: '#38BDF8' },
 };
 
+/** 把色名或 TONES.* 条目归一化为色名；未知值回退到 fallback。 */
+function normalizeTone(tone, fallback = 'slate') {
+  if (typeof tone === 'string' && TONES[tone]) return tone;
+  if (tone && typeof tone === 'object') {
+    for (const [name, value] of Object.entries(TONES)) {
+      if (value === tone || (tone.stroke && tone.bg && value.stroke === tone.stroke && value.bg === tone.bg)) {
+        return name;
+      }
+    }
+  }
+  return fallback;
+}
+
+function resolveTone(tone, fallback = 'slate') {
+  return TONES[normalizeTone(tone, fallback)] || TONES[fallback];
+}
+
 export function esc(s) {
   return String(s)
     .replace(/&/g, '&amp;')
@@ -43,6 +60,12 @@ export function createCanvas(width, height, badge, title, subtitle = '') {
     <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
     </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F172A"/>
+    </marker>
   </defs>`;
 
   parts.push(`<rect x="0" y="0" width="${width}" height="${height}" fill="#FFFFFF" rx="12"/>`);
@@ -67,9 +90,10 @@ export function createCanvas(width, height, badge, title, subtitle = '') {
     height,
     add(el) { parts.push(el); },
     group(x, y, w, h, label, tone = 'slate', opts = {}) {
-      const t = TONES[tone] || TONES.slate;
+      const toneName = normalizeTone(tone, 'slate');
+      const t = TONES[toneName];
       const dashed = opts.dashed ? 'stroke-dasharray="6,4"' : '';
-      const fill = opts.fill || (tone === 'slate' ? '#F8FAFC' : t.bg);
+      const fill = opts.fill || (toneName === 'slate' ? '#F8FAFC' : t.bg);
       parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill}" fill-opacity="0.55" stroke="${t.stroke}" stroke-width="1.4" ${dashed}/>`);
       if (label) {
         const pillW = Math.min(w - 24, estimateTextWidth(label, 13.5) + 22);
@@ -78,7 +102,7 @@ export function createCanvas(width, height, badge, title, subtitle = '') {
       }
     },
     card(x, y, w, h, lines, tone = 'blue', opts = {}) {
-      const t = TONES[tone] || TONES.blue;
+      const t = resolveTone(tone, 'blue');
       const rx = opts.rx ?? 9;
       const strokeW = opts.strokeWidth ?? 1.6;
       const dashed = opts.dashed ? 'stroke-dasharray="5,4"' : '';
@@ -89,14 +113,14 @@ export function createCanvas(width, height, badge, title, subtitle = '') {
       renderLines(parts, x + w / 2, y + h / 2, lines, t, opts);
     },
     diamond(cx, cy, w, h, lines, tone = 'amber') {
-      const t = TONES[tone] || TONES.amber;
+      const t = resolveTone(tone, 'amber');
       const hw = w / 2, hh = h / 2;
       parts.push(`<polygon points="${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}" fill="${t.bg}" stroke="${t.stroke}" stroke-width="1.6" filter="url(#cardShadow)"/>`);
       renderLines(parts, cx, cy, lines, t, { titleSize: 13.5, subSize: 12 });
     },
     arrow(pts, label = '', opts = {}) {
-      const tone = opts.tone || 'slate';
-      const colorMap = { slate: '#475569', blue: '#2563EB', green: '#059669', amber: '#D97706', rose: '#E11D48' };
+      const tone = normalizeTone(opts.tone, 'slate');
+      const colorMap = { slate: '#475569', blue: '#2563EB', indigo: '#4F46E5', green: '#059669', amber: '#D97706', rose: '#E11D48', navy: '#0F172A' };
       const stroke = colorMap[tone] || '#475569';
       const dashed = opts.dashed ? 'stroke-dasharray="5,4"' : '';
       const markerEnd = opts.noHead ? '' : `marker-end="url(#arr-${tone})"`;
@@ -117,7 +141,7 @@ export function createCanvas(width, height, badge, title, subtitle = '') {
       }
     },
     note(x, y, w, h, text, tone = 'slate') {
-      const t = TONES[tone] || TONES.slate;
+      const t = resolveTone(tone, 'slate');
       parts.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${t.bg}" stroke="${t.stroke}" stroke-width="1" stroke-dasharray="4,3"/>`);
       const lines = Array.isArray(text) ? text : [text];
       lines.forEach((line, idx) => {
@@ -210,7 +234,7 @@ export function buildSequenceSvg({ width = 1180, height = 560, badge, title, sub
   const botY = height - (footerNote ? 82 : 58);
 
   for (const b of boxes) {
-    const t = TONES[b.tone || 'slate'];
+    const t = resolveTone(b.tone, 'slate');
     c.add(`<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8" fill="${t.bg}" fill-opacity="0.45" stroke="${t.stroke}" stroke-width="1.2" stroke-dasharray="5,4"/>`);
     const tagW = estimateTextWidth(b.tag, 12) + 18;
     c.add(`<rect x="${b.x}" y="${b.y}" width="${tagW}" height="22" rx="4" fill="${t.stroke}"/>`);

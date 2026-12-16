@@ -1,7 +1,0 @@
-{
-  "meta": {
-    "title": "书籍级配图",
-    "description": "为 Markdown 生成出版物级 SVG 并导出 2x 清晰 PNG，内置“禁止保留 Mermaid、逐张视觉验收”的配图规范。",
-    "detail": "docs/DETAIL.zh.md"
-  }
-}
