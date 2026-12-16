@@ -1,0 +1,10 @@
+{
+  "name": "book-quality-diagrams-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable SVG diagram kit and headless Chrome SVG-to-PNG exporter.",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

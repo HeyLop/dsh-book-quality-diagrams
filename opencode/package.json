@@ -1,0 +1,24 @@
+{
+  "name": "opencode-book-quality-diagrams",
+  "version": "1.0.0",
+  "description": "OpenCode plugin: publication-grade 2D SVG diagrams exported to crisp 2x Retina PNGs for Markdown, with a diagram policy that rejects raw Mermaid.",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "skill"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
