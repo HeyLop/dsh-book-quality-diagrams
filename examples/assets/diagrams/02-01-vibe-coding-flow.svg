@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 580" width="1180" height="580">
+
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563EB"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#059669"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+    <marker id="arr-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0F172A"/>
+    </marker>
+  </defs>
+<rect x="0" y="0" width="1180" height="580" fill="#FFFFFF" rx="12"/>
+<rect x="1" y="1" width="1178" height="578" fill="none" stroke="#E2E8F0" stroke-width="1.5" rx="12"/>
+<rect x="1" y="1" width="1178" height="58" fill="#F8FAFC" rx="11"/>
+<rect x="1" y="48" width="1178" height="11" fill="#F8FAFC"/>
+<line x1="1" y1="59" x2="1179" y2="59" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="24" y="16" width="142" height="26" rx="6" fill="#1E3A8A"/>
+<text x="95" y="33.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="13" font-weight="700" fill="#FFFFFF">第 2 章 · 测试配图</text>
+<text x="180" y="35" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="18.5" font-weight="700" fill="#0F172A">Vibe Coding 的经典循环</text>
+<text x="1156" y="34" text-anchor="end" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="13" font-weight="500" fill="#64748B">想法 → Prompt → 生成 → 运行 → 反馈</text>
+<rect x="50" y="110" width="300" height="120" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"  filter="url(#cardShadow)"/>
+<text x="200" y="156.1" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="14.5" font-weight="700" fill="#0F172A">1. 冒出一个想法</text>
+<text x="200" y="174.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1E40AF">「做个自动整理笔记的工具」</text>
+<text x="200" y="193.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1E40AF">先不写规格文档</text>
+<path d="M 350 170 L 440 170" fill="none" stroke="#2563EB" stroke-width="1.8"   marker-end="url(#arr-blue)"/>
+<rect x="363.52" y="159" width="62.96" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="395" y="174" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="600" fill="#2563EB">自然语言</text>
+<rect x="440" y="110" width="300" height="120" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"  filter="url(#cardShadow)"/>
+<text x="590" y="156.1" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="14.5" font-weight="700" fill="#0F172A">2. 把想法丢给 AI</text>
+<text x="590" y="174.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1E40AF">目标 + 相关上下文</text>
+<text x="590" y="193.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1E40AF">让模型直接动手改</text>
+<path d="M 740 170 L 830 170" fill="none" stroke="#2563EB" stroke-width="1.8"   marker-end="url(#arr-blue)"/>
+<rect x="757.12" y="159" width="55.76" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="785" y="174" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="600" fill="#2563EB">Prompt</text>
+<rect x="830" y="110" width="300" height="120" rx="9" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"  filter="url(#cardShadow)"/>
+<text x="980" y="156.1" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="14.5" font-weight="700" fill="#0F172A">3. AI 生成 / 修改代码</text>
+<text x="980" y="174.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1E40AF">整段代码看起来头头是道</text>
+<text x="980" y="193.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#1E40AF">直接应用，不逐行阅读</text>
+<path d="M 980 230 L 980 320" fill="none" stroke="#D97706" stroke-width="1.8"   marker-end="url(#arr-amber)"/>
+<rect x="1003.52" y="259" width="62.96" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="1035" y="274" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="600" fill="#D97706">运行测试</text>
+<polygon points="980,320 1100,390 980,460 860,390" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6" filter="url(#cardShadow)"/>
+<text x="980" y="385.2" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="13.5" font-weight="700" fill="#78350F">能跑通吗？</text>
+<text x="980" y="403.7" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="500" fill="#B45309">Vibe Check</text>
+<path d="M 860 390 L 730 390" fill="none" stroke="#E11D48" stroke-width="1.8"   marker-end="url(#arr-rose)"/>
+<rect x="763.52" y="379" width="62.96" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="795" y="394" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="600" fill="#E11D48">否：报错</text>
+<rect x="430" y="330" width="300" height="120" rx="9" fill="#FFF1F2" stroke="#E11D48" stroke-width="1.6"  filter="url(#cardShadow)"/>
+<text x="580" y="376.1" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="14.5" font-weight="700" fill="#881337">报错 / 现象贴回 AI</text>
+<text x="580" y="394.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#BE123C">整段报错 + 期望结果</text>
+<text x="580" y="413.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#BE123C">让它再改一版</text>
+<path d="M 580 330 L 580.0 294.0 Q 580 286 588.0 286.0 L 872.0 286.0 Q 880 286 880.0 278.0 L 880 230" fill="none" stroke="#E11D48" stroke-width="1.8"   marker-end="url(#arr-rose)"/>
+<rect x="672.92" y="275" width="124.15999999999998" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="735" y="290" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="600" fill="#E11D48">贴上报错，再改一版</text>
+<path d="M 980 460 L 980.0 497.0 Q 980 505 972.0 505.0 L 213.0 505.0 Q 205 505 205.0 497.0 L 205 450" fill="none" stroke="#059669" stroke-width="1.8"   marker-end="url(#arr-green)"/>
+<rect x="556.28" y="494" width="87.44" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="600" y="509" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="600" fill="#059669">是：能跑就行</text>
+<rect x="50" y="330" width="310" height="120" rx="9" fill="#ECFDF5" stroke="#059669" stroke-width="1.6"  filter="url(#cardShadow)"/>
+<text x="205" y="376.1" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="14.5" font-weight="700" fill="#064E3B">能跑就行：先上线</text>
+<text x="205" y="394.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#047857">Vibe Check 通过</text>
+<text x="205" y="413.4" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#047857">下一个需求接着来</text>
+<path d="M 205 330 L 205 230" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-dasharray="5,4"  marker-end="url(#arr-blue)"/>
+<rect x="167.4" y="269" width="75.2" height="22" rx="4" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="0.8"/>
+<text x="205" y="284" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12" font-weight="600" fill="#2563EB">下一个需求</text>
+<rect x="40" y="540" width="1100" height="28" rx="7" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="590" y="558.5" text-anchor="middle" font-family='-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif' font-size="12.5" font-weight="500" fill="#475569">Vibe Coding 经典要义：不读代码，先让它跑起来；报错就贴回 AI，循环直到上线。</text>
+</svg>
