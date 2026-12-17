@@ -71,7 +71,7 @@ node "<SKILL_BASE>/scripts/svg_to_png.mjs" <docs>/assets/diagrams --scale=2
 node "<SKILL_BASE>/scripts/check_doc_links.mjs" <doc.md> [--strict]
 ```
 
-检查：图片/SVG 链接存在且非空、无残留 Mermaid、PNG 尺寸可读、重复引用、孤儿文件（`--strict` 时孤儿也算失败）。有 ERROR 必须修完再交付。
+检查：图片/SVG 链接存在且非空、无残留 Mermaid、PNG 尺寸可读、重复引用、孤儿文件（按项目内全部 Markdown 的引用综合判定；单文档模式以最近的 `.git` 或 `package.json` 所在目录为项目根；`--strict` 时孤儿也算失败）。有 ERROR 必须修完再交付。
 
 ## 交付前自检清单
 

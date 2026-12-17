@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const SCRIPT = fileURLToPath(new URL('../skill/scripts/check_doc_links.mjs', import.meta.url));
@@ -27,10 +27,12 @@ function writeDiagram(dir, name) {
   writeFileSync(join(dir, 'assets/diagrams', `${name}.svg`), '<svg xmlns="http://www.w3.org/2000/svg"/>');
 }
 
-function writeDoc(dir, filename, diagram) {
+function writeDoc(dir, filename, diagram, assetPrefix = './assets/diagrams') {
+  const file = join(dir, filename);
+  mkdirSync(dirname(file), { recursive: true });
   writeFileSync(
-    join(dir, filename),
-    `![图](./assets/diagrams/${diagram}.png)\n\n> **图** ｜ [查看矢量原图 SVG](./assets/diagrams/${diagram}.svg)\n`,
+    file,
+    `![图](${assetPrefix}/${diagram}.png)\n\n> **图** ｜ [查看矢量原图 SVG](${assetPrefix}/${diagram}.svg)\n`,
   );
 }
 
@@ -62,6 +64,34 @@ test('单文档检查时同目录兄弟 Markdown 的引用可豁免孤儿文件'
   writeDoc(dir, 'b.md', '02-b');
 
   const result = run(join(dir, 'a.md'));
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /Summary: 1 doc\(s\), 0 error\(s\), 0 warning\(s\) \[strict\]/);
+  assert.doesNotMatch(result.stderr, /orphan file/);
+});
+
+test('单文档检查时以 .git 根扫描跨目录共享配图目录的引用', (t) => {
+  const dir = makeWorkspace(t);
+  mkdirSync(join(dir, '.git'));
+  writeDiagram(dir, '01-a');
+  writeDiagram(dir, '02-b');
+  writeDoc(dir, 'README.md', '01-a');
+  writeDoc(dir, 'docs/nested/chapter.md', '02-b', '../../assets/diagrams');
+
+  const result = run(join(dir, 'README.md'));
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.match(result.stdout, /Summary: 1 doc\(s\), 0 error\(s\), 0 warning\(s\) \[strict\]/);
+  assert.doesNotMatch(result.stderr, /orphan file/);
+});
+
+test('单文档检查时无 .git 则以 package.json 所在目录为项目根', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(join(dir, 'package.json'), '{}');
+  writeDiagram(dir, '01-a');
+  writeDiagram(dir, '02-b');
+  writeDoc(dir, 'README.md', '01-a');
+  writeDoc(dir, 'docs/chapter.md', '02-b', '../assets/diagrams');
+
+  const result = run(join(dir, 'README.md'));
   assert.equal(result.status, 0, result.stdout + result.stderr);
   assert.match(result.stdout, /Summary: 1 doc\(s\), 0 error\(s\), 0 warning\(s\) \[strict\]/);
   assert.doesNotMatch(result.stderr, /orphan file/);

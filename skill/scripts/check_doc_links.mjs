@@ -37,12 +37,15 @@ function walkMarkdown(target) {
   return out.sort();
 }
 
-function listSiblingMarkdown(dir) {
-  return fs
-    .readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
-    .map((entry) => path.join(dir, entry.name))
-    .sort();
+function findProjectRoot(startDir) {
+  const fallback = path.resolve(startDir);
+  let dir = fallback;
+  while (true) {
+    if (fs.existsSync(path.join(dir, '.git')) || fs.existsSync(path.join(dir, 'package.json'))) return dir;
+    const parent = path.dirname(dir);
+    if (parent === dir) return fallback;
+    dir = parent;
+  }
 }
 
 function walkFiles(dir, predicate) {
@@ -155,13 +158,14 @@ function main() {
     entries.push({ doc, docDir, rel: path.relative(process.cwd(), doc) || doc, rawBlocks, refs });
   }
 
-  // 单文档检查时，同目录兄弟 Markdown 共用 diagrams 目录的引用只用于孤儿豁免，
-  // 不检查这些兄弟文档自身的链接和格式。
+  // 单文档检查时，项目内其他 Markdown 共用 diagrams 目录的引用只用于孤儿豁免，
+  // 不检查这些文档自身的链接和格式。项目根取最近的 .git 或 package.json 所在目录。
   if (fs.statSync(targetPath).isFile()) {
-    const docDir = path.dirname(targetPath);
-    for (const sibling of listSiblingMarkdown(docDir)) {
-      if (sibling === targetPath) continue;
-      const { masked } = stripFenced(fs.readFileSync(sibling, 'utf8'));
+    const projectRoot = findProjectRoot(path.dirname(targetPath));
+    for (const doc of walkMarkdown(projectRoot)) {
+      if (doc === targetPath) continue;
+      const docDir = path.dirname(doc);
+      const { masked } = stripFenced(fs.readFileSync(doc, 'utf8'));
       for (const ref of collectRefs(masked, docDir)) referenced.add(ref.absolute);
     }
   }
