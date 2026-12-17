@@ -37,6 +37,14 @@ function walkMarkdown(target) {
   return out.sort();
 }
 
+function listSiblingMarkdown(dir) {
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && entry.name.endsWith('.md'))
+    .map((entry) => path.join(dir, entry.name))
+    .sort();
+}
+
 function walkFiles(dir, predicate) {
   const out = [];
   const visit = (d) => {
@@ -124,7 +132,8 @@ function main() {
     process.exit(1);
   }
 
-  const docs = walkMarkdown(path.resolve(target));
+  const targetPath = path.resolve(target);
+  const docs = walkMarkdown(targetPath);
   if (docs.length === 0) {
     console.error('No .md files found in', target);
     process.exit(1);
@@ -134,11 +143,31 @@ function main() {
   let warnings = 0;
   const referenced = new Set();
 
+  // 先收集全部引用再统一检查：多份文档共用 assets/diagrams 时，
+  // 逐文档检查会把后面文档引用的图片误报为孤儿文件。
+  const entries = [];
   for (const doc of docs) {
     const docDir = path.dirname(doc);
     const text = fs.readFileSync(doc, 'utf8');
     const { masked, rawBlocks } = stripFenced(text);
-    const rel = path.relative(process.cwd(), doc) || doc;
+    const refs = collectRefs(masked, docDir);
+    for (const ref of refs) referenced.add(ref.absolute);
+    entries.push({ doc, docDir, rel: path.relative(process.cwd(), doc) || doc, rawBlocks, refs });
+  }
+
+  // 单文档检查时，同目录兄弟 Markdown 共用 diagrams 目录的引用只用于孤儿豁免，
+  // 不检查这些兄弟文档自身的链接和格式。
+  if (fs.statSync(targetPath).isFile()) {
+    const docDir = path.dirname(targetPath);
+    for (const sibling of listSiblingMarkdown(docDir)) {
+      if (sibling === targetPath) continue;
+      const { masked } = stripFenced(fs.readFileSync(sibling, 'utf8'));
+      for (const ref of collectRefs(masked, docDir)) referenced.add(ref.absolute);
+    }
+  }
+
+  const checkedDiagramsDirs = new Set();
+  for (const { docDir, rel, rawBlocks, refs } of entries) {
     console.log(`\n== ${rel} ==`);
 
     if (rawBlocks.length > 0) {
@@ -146,13 +175,11 @@ function main() {
       for (const b of rawBlocks) console.error(`  ERROR raw ${b.lang} block at line ${b.line}: replace it with an SVG -> PNG diagram`);
     }
 
-    const refs = collectRefs(masked, docDir);
     const seen = new Map();
     const svgTargets = new Set();
 
     for (const ref of refs) {
       if (ref.kind === 'link') svgTargets.add(ref.absolute);
-      referenced.add(ref.absolute);
       const prev = seen.get(ref.absolute);
       if (prev) {
         warnings++;
@@ -200,7 +227,8 @@ function main() {
     }
 
     const diagramsDir = path.resolve(docDir, diagramArg ? diagramArg.split('=')[1] : 'assets/diagrams');
-    if (fs.existsSync(diagramsDir) && fs.statSync(diagramsDir).isDirectory()) {
+    if (!checkedDiagramsDirs.has(diagramsDir) && fs.existsSync(diagramsDir) && fs.statSync(diagramsDir).isDirectory()) {
+      checkedDiagramsDirs.add(diagramsDir);
       const files = walkFiles(diagramsDir, (name) => /\.(?:png|svg)$/i.test(name));
       const orphans = files.filter((f) => !referenced.has(f));
       if (orphans.length > 0) {
